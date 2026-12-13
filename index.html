@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#f4f7fb" />
+
+    <title>Payoo — Mobile Financial Services</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+
+    <link
+      href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+
+    <link rel="stylesheet" href="css/styles.css" />
+  </head>
+
+  <body class="auth-page">
+    <main class="auth-shell">
+      <!-- Left introduction section -->
+      <section class="auth-intro">
+        <a class="brand" href="index.html">
+          <img src="assets/payoo.png" alt="Payoo logo" />
+          <span>payoo</span>
+        </a>
+
+        <div class="intro-copy">
+          <span class="eyebrow"> MOBILE FINANCIAL SERVICES </span>
+
+          <h1>
+            Your money.<br />
+            <span>Your move.</span>
+          </h1>
+
+          <p>
+            A simpler way to manage everyday money. Add funds, cash out and keep
+            track of every transaction in one place.
+          </p>
+
+          <div class="intro-note">
+            <span class="note-icon">↗</span>
+
+            <span> Simple, secure-minded tools for your daily payments. </span>
+          </div>
+        </div>
+
+        <div class="intro-footer">
+          A student portfolio demonstration · Not a real banking service
+        </div>
+      </section>
+
+      <!-- Login section -->
+      <section class="auth-panel">
+        <div class="mobile-brand brand">
+          <img src="assets/payoo.png" alt="Payoo logo" />
+          <span>payoo</span>
+        </div>
+
+        <div class="auth-card">
+          <div class="auth-heading">
+            <span class="eyebrow"> WELCOME BACK </span>
+
+            <h2>Sign in to Payoo</h2>
+
+            <p>Enter your account details to continue.</p>
+          </div>
+
+          <!-- Login form -->
+          <form id="loginForm" novalidate>
+            <label class="field-label" for="phone_number"> Phone number </label>
+
+            <div class="input-wrap">
+              <span class="input-prefix">+880</span>
+
+              <input
+                id="phone_number"
+                name="phone"
+                type="tel"
+                inputmode="numeric"
+                placeholder="1XXXXXXXXX"
+                autocomplete="username"
+                required
+              />
+            </div>
+
+            <label class="field-label" for="pin_number"> PIN </label>
+
+            <input
+              id="pin_number"
+              name="pin"
+              type="password"
+              inputmode="numeric"
+              maxlength="4"
+              placeholder="Enter your 4-digit PIN"
+              autocomplete="current-password"
+              required
+            />
+
+            <div class="form-meta">
+              <span>Demo account access</span>
+
+              <span class="demo-hint"> PIN: 3769 </span>
+            </div>
+
+            <p class="form-error" id="loginError" role="alert"></p>
+
+            <button class="btn btn-primary btn-full" type="submit">
+              Sign in
+              <span>→</span>
+            </button>
+          </form>
+
+          <p class="auth-legal">
+            By continuing, you agree to use this demo responsibly. No real money
+            is moved.
+          </p>
+        </div>
+
+        <footer class="panel-footer">
+          <span>© 2026 Payoo Demo</span>
+
+          <span>Designed for everyday simplicity</span>
+        </footer>
+      </section>
+    </main>
+
+    <script src="js/login.js"></script>
+  </body>
+</html>

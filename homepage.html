@@ -1,0 +1,317 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#f4f7fb" />
+    <title>Payoo — Dashboard</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+
+    <link rel="stylesheet" href="css/styles.css" />
+  </head>
+
+  <body class="dashboard-page">
+    <div class="dashboard-shell">
+      <!-- Sidebar -->
+      <aside class="sidebar">
+        <a class="brand" href="homepage.html">
+          <img src="assets/payoo.png" alt="Payoo logo" />
+          <span>payoo</span>
+        </a>
+
+        <div class="sidebar-label">MENU</div>
+
+        <nav class="sidebar-nav">
+          <button class="nav-link active" data-view="overview">
+            <span class="nav-icon">⌂</span>
+            <span>Overview</span>
+          </button>
+
+          <button class="nav-link" data-view="transactions">
+            <span class="nav-icon">↔</span>
+            <span>Transactions</span>
+          </button>
+        </nav>
+
+        <div class="sidebar-label services-label">SERVICES</div>
+
+        <nav class="sidebar-nav">
+          <button class="nav-link" data-action="add">
+            <span class="nav-icon">＋</span>
+            <span>Add money</span>
+          </button>
+
+          <button class="nav-link" data-action="cashout">
+            <span class="nav-icon">↗</span>
+            <span>Cash out</span>
+          </button>
+
+          <button class="nav-link" data-action="transfer">
+            <span class="nav-icon">⇄</span>
+            <span>Transfer money</span>
+          </button>
+
+          <button class="nav-link" data-action="bill">
+            <span class="nav-icon">▤</span>
+            <span>Pay bill</span>
+          </button>
+
+          <button class="nav-link" data-action="bonus">
+            <span class="nav-icon">✳</span>
+            <span>Get bonus</span>
+          </button>
+        </nav>
+
+        <div class="sidebar-bottom">
+          <div class="demo-account">
+            <div class="demo-avatar">P</div>
+            <div>
+              <strong>Demo Account</strong>
+              <span>Personal wallet</span>
+            </div>
+          </div>
+
+          <button class="logout-btn" id="logoutBtn">
+            <span>↪</span> Sign out
+          </button>
+        </div>
+      </aside>
+
+      <!-- Main content -->
+      <main class="dashboard-main">
+        <!-- Topbar -->
+        <header class="topbar">
+          <div>
+            <span class="eyebrow">YOUR WALLET</span>
+            <h1 id="pageTitle">Overview</h1>
+          </div>
+
+          <div class="topbar-right">
+            <div class="date-display">
+              <span class="date-icon">◷</span>
+              <span id="todayDate"></span>
+            </div>
+
+            <div class="user-avatar">P</div>
+          </div>
+        </header>
+
+        <!-- Overview -->
+        <section id="overviewView">
+          <div class="welcome-row">
+            <div>
+              <h2>Welcome back!</h2>
+              <p>Here's what's happening with your wallet today.</p>
+            </div>
+            <span class="account-status">
+              <span></span> Demo wallet active
+            </span>
+          </div>
+
+          <!-- Balance card -->
+          <section class="balance-card">
+            <div class="balance-card-top">
+              <div>
+                <span class="balance-label">TOTAL AVAILABLE BALANCE</span>
+                <div class="balance-amount">
+                  <span>৳</span>
+                  <strong id="balance">89,400.00</strong>
+                </div>
+                <span class="balance-caption">Your current wallet balance</span>
+              </div>
+
+              <div class="balance-card-mark">৳</div>
+            </div>
+
+            <div class="balance-card-bottom">
+              <span>PAYOO PERSONAL WALLET</span>
+              <span>•••• &nbsp; •••• &nbsp; 2207</span>
+            </div>
+          </section>
+
+          <!-- Quick actions -->
+          <section class="content-section">
+            <div class="section-heading">
+              <div>
+                <h2>Quick actions</h2>
+                <p>Manage your money with a few clicks.</p>
+              </div>
+            </div>
+
+            <div class="quick-actions">
+              <button class="action-card" data-action="add">
+                <span class="action-icon add-icon">＋</span>
+                <strong>Add money</strong>
+                <span>Deposit to wallet</span>
+              </button>
+
+              <button class="action-card" data-action="cashout">
+                <span class="action-icon cashout-icon">↗</span>
+                <strong>Cash out</strong>
+                <span>Withdraw money</span>
+              </button>
+
+              <button class="action-card" data-action="transfer">
+                <span class="action-icon transfer-icon">⇄</span>
+                <strong>Transfer</strong>
+                <span>Send to someone</span>
+              </button>
+
+              <button class="action-card" data-action="bill">
+                <span class="action-icon bill-icon">▤</span>
+                <strong>Pay bill</strong>
+                <span>Pay your bills</span>
+              </button>
+
+              <button class="action-card" data-action="bonus">
+                <span class="action-icon bonus-icon">✳</span>
+                <strong>Get bonus</strong>
+                <span>Claim a reward</span>
+              </button>
+            </div>
+          </section>
+
+          <!-- Recent transactions -->
+          <section class="content-section">
+            <div class="section-heading">
+              <div>
+                <h2>Recent transactions</h2>
+                <p>Your latest wallet activity.</p>
+              </div>
+
+              <button class="text-button" data-view="transactions">
+                View all <span>→</span>
+              </button>
+            </div>
+
+            <div class="transaction-panel">
+              <div class="transaction-list" id="recentTransactions"></div>
+
+              <div class="empty-state" id="emptyRecent">
+                <div class="empty-icon">↔</div>
+                <h3>No transactions yet</h3>
+                <p>Your wallet activity will appear here.</p>
+              </div>
+            </div>
+          </section>
+        </section>
+
+        <!-- Transactions page -->
+        <section id="transactionsView" hidden>
+          <div class="welcome-row">
+            <div>
+              <h2>Transaction history</h2>
+              <p>Keep track of all your wallet activity.</p>
+            </div>
+
+            <span class="history-count" id="historyCount">0 transactions</span>
+          </div>
+
+          <div class="transaction-panel history-panel">
+            <div class="history-heading">
+              <div>
+                <h3>All transactions</h3>
+                <p>Your complete activity history.</p>
+              </div>
+            </div>
+
+            <div class="transaction-list" id="allTransactions"></div>
+
+            <div class="empty-state" id="emptyAll">
+              <div class="empty-icon">↔</div>
+              <h3>No transactions found</h3>
+              <p>Once you make a transaction, it will show up here.</p>
+            </div>
+          </div>
+        </section>
+
+        <footer class="dashboard-footer">
+          <span>© 2026 Payoo Demo</span>
+          <span>This is a portfolio project. No real money is involved.</span>
+        </footer>
+      </main>
+    </div>
+
+    <!-- Transaction modal -->
+    <div class="modal-overlay" id="actionModal" hidden>
+      <div class="modal-card">
+        <div class="modal-header">
+          <div>
+            <span class="eyebrow">WALLET SERVICE</span>
+            <h2 id="modalTitle">Add money</h2>
+            <p id="modalDescription">Add funds to your Payoo wallet.</p>
+          </div>
+
+          <button
+            class="modal-close"
+            id="closeModal"
+            type="button"
+            aria-label="Close"
+          >
+            ×
+          </button>
+        </div>
+
+        <form id="transactionForm" novalidate>
+          <div id="recipientField" hidden>
+            <label class="field-label" for="recipient"
+              >Recipient phone number</label
+            >
+            <input
+              id="recipient"
+              type="tel"
+              inputmode="numeric"
+              placeholder="Enter phone number"
+            />
+          </div>
+
+          <label class="field-label" for="amount">Amount (৳)</label>
+          <div class="amount-input">
+            <span>৳</span>
+            <input
+              id="amount"
+              type="number"
+              min="1"
+              step="1"
+              placeholder="0.00"
+              required
+            />
+          </div>
+
+          <label class="field-label" for="transactionPin"
+            >Your 4-digit PIN</label
+          >
+          <input
+            id="transactionPin"
+            type="password"
+            inputmode="numeric"
+            maxlength="4"
+            placeholder="Enter your PIN"
+            required
+          />
+
+          <p class="form-error" id="transactionError" role="alert"></p>
+
+          <button class="btn btn-primary btn-full" type="submit">
+            Confirm transaction <span>→</span>
+          </button>
+        </form>
+
+        <p class="modal-disclaimer">
+          Demo only. This action does not transfer real money.
+        </p>
+      </div>
+    </div>
+
+    <!-- Toast notification -->
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+    <script src="js/app.js"></script>
+  </body>
+</html>
