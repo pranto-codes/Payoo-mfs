@@ -6,16 +6,13 @@ document
     const cashout = getInputFieldValueById("input_cashout");
     const cashoutPin = getInputFieldValueById("cashout_pin");
 
-    //console.log("cashout btn clicked", cashout, cashoutPin);
-
-    if (isNaN(cashout)) {
-      alert("Failed to cashout");
+    if (isNaN(cashout) || cashout <= 0) {
+      alert("Please enter a valid withdrawal amount");
       return;
     }
 
     if (cashoutPin === 1234) {
       const balance = getTextFieldValueById("balance");
-      //console.log("balance", balance);
 
       if (cashout > balance) {
         alert("Insufficient balance");
@@ -23,18 +20,22 @@ document
       }
 
       const newBalance = balance - cashout;
+
       document.getElementById("balance").innerText = newBalance;
 
-      // add to transaction history
       const div = document.createElement("div");
-      div.classList.add("bg-red-300");
+
       div.innerHTML = `
-         <h4 class='text-2xl font-mono'>Cash Out</h4>
-         <p> ${cashout} BDT withdrawn from your account. 
-         Your new account balance ${newBalance}</p>
-`;
+        <h4>Cash Out</h4>
+        <p>${cashout} BDT withdrawn from your account.
+        Your new account balance: ${newBalance} BDT</p>
+      `;
+
       document.getElementById("transaction_container").appendChild(div);
+
+      document.getElementById("input_cashout").value = "";
+      document.getElementById("cashout_pin").value = "";
     } else {
-      alert("wont get money");
+      alert("Incorrect PIN. Withdrawal failed.");
     }
   });
